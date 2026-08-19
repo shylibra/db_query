@@ -569,39 +569,34 @@ export const Home: React.FC = () => {
           extra={
             activeTab === "manual" ? (
               <Space size={8}>
-                <Dropdown
-                  menu={{
-                    items: [
-                      {
-                        key: "csv",
-                        label: "查询并导出 CSV",
-                        icon: <DownloadOutlined />,
-                        onClick: () => handleExecuteAndExport("csv"),
-                      },
-                      {
-                        key: "json",
-                        label: "查询并导出 JSON",
-                        icon: <DownloadOutlined />,
-                        onClick: () => handleExecuteAndExport("json"),
-                      },
-                    ],
+                <Button
+                  icon={<FileTextOutlined />}
+                  loading={executing}
+                  size="large"
+                  onClick={() => handleExecuteAndExport("csv")}
+                  style={{
+                    height: 40,
+                    paddingLeft: 16,
+                    paddingRight: 16,
+                    fontWeight: 700,
                   }}
-                  placement="bottomRight"
                 >
-                  <Button
-                    icon={<DownloadOutlined />}
-                    loading={executing}
-                    size="large"
-                    style={{
-                      height: 40,
-                      paddingLeft: 16,
-                      paddingRight: 16,
-                      fontWeight: 700,
-                    }}
-                  >
-                    查询并导出
-                  </Button>
-                </Dropdown>
+                  查询并导出CSV
+                </Button>
+                <Button
+                  icon={<DownloadOutlined />}
+                  loading={executing}
+                  size="large"
+                  onClick={() => handleExecuteAndExport("json")}
+                  style={{
+                    height: 40,
+                    paddingLeft: 16,
+                    paddingRight: 16,
+                    fontWeight: 700,
+                  }}
+                >
+                  查询并导出JSON
+                </Button>
                 <Button
                   onClick={handleExecuteAndAskExport}
                   loading={executing}
